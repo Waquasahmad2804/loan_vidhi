@@ -3,9 +3,9 @@ const nextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    cpus: 1,
+    workerThreads: false,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {
