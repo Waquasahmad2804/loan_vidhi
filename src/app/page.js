@@ -9,6 +9,7 @@ import AboutSection from "@/components/AboutSection";
 import MidBanner from "@/components/MidBanner";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import ServicesSection from "@/components/ServicesSection";
+import InsuranceSection from "@/components/InsuranceSection";
 import LoanComparisonMatrix from "@/components/LoanComparisonMatrix";
 import EmiCalculator from "@/components/EmiCalculator";
 import HowItWorks from "@/components/HowItWorks";
@@ -63,6 +64,8 @@ export default function Home() {
 
         {/* Our Services / 6 Core Loan Products */}
         <ServicesSection onOpenApply={handleOpenApply} />
+
+        <InsuranceSection onOpenApply={handleOpenApply} />
 
         {/* Side-by-Side Loan Products Comparison Matrix in Light Style */}
         <LoanComparisonMatrix onOpenApply={handleOpenApply} />

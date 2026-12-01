@@ -20,6 +20,7 @@ export default function Footer({ onOpenApply }) {
     { name: "About Us", href: "#about" },
     { name: "Why Choose Us", href: "#why-us" },
     { name: "Loan Services", href: "#services" },
+    { name: "Insurance", href: "#insurance" },
     { name: "EMI Calculator", href: "#emi-calculator" },
     { name: "How We Work", href: "#how-it-works" },
     { name: "Customer Reviews", href: "#testimonials" },

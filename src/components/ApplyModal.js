@@ -150,6 +150,11 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
                   <option value="Education Loan">Education Loan (India & Global Universities)</option>
                   <option value="Vehicle / Auto Loan">Vehicle / Auto Loan (Up to 100% On-Road)</option>
                   <option value="Doctor & CA Professional Loan">Doctor & CA Professional Loan</option>
+                  <option value="Life Insurance">Life Insurance</option>
+                  <option value="Health Insurance">Health Insurance</option>
+                  <option value="Motor Insurance">Motor Insurance</option>
+                  <option value="Travel Insurance">Travel Insurance</option>
+                  <option value="Home Insurance">Home Insurance</option>
                 </select>
               </div>
 

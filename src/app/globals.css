@@ -226,3 +226,242 @@ input[type="range"] {
     animation: none;
   }
 }
+
+/* Offset in-page anchor targets below sticky navbar */
+section[id],
+article[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* =========================================================
+   Responsive Site Navigation & Scrollspy (Modern Web Guidance)
+   ========================================================= */
+.lv-header.is-measuring * {
+  transition: none !important;
+  animation: none !important;
+}
+
+.lv-header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.lv-menu-btn {
+  anchor-name: --lv-menu-btn;
+}
+
+.lv-site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--lv-menu-btn bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(90dvw, 24rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lv-site-menu::backdrop {
+  background: rgba(15, 23, 42, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+.lv-nav-list {
+  scroll-target-group: auto;
+}
+
+/* Active scrollspy link indicator (never color alone) */
+.lv-nav-link {
+  position: relative;
+}
+
+.lv-nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.75rem;
+  inset-block-end: 0.2rem;
+  block-size: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0068a8, #0080c0);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lv-nav-link:is(:target-current, .target-current, [aria-current="true"], [aria-current="page"]) {
+  color: #00558c;
+  background-color: #ebf5fb;
+  font-weight: 700;
+}
+
+.lv-nav-link:is(:target-current, .target-current, [aria-current="true"], [aria-current="page"])::after {
+  transform: scaleX(1);
+}
+
+.lv-header-actions {
+  display: none;
+}
+
+/* Wide inline layout toggled dynamically by ResizeObserver */
+.lv-header.is-wide .lv-menu-btn {
+  display: none;
+}
+
+.lv-header.is-wide .lv-mobile-only,
+.lv-header.is-wide .lv-mobile-apply {
+  display: none;
+}
+
+.lv-header.is-wide .lv-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.lv-header.is-wide .lv-site-menu {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lv-header.is-wide .lv-site-menu::backdrop {
+  display: none;
+}
+
+.lv-header.is-wide .lv-nav-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.lv-header.is-wide .lv-nav-list > li > :is(a, button) {
+  width: auto;
+}
+
+.lv-dropdown[hidden] {
+  display: none !important;
+}
+
+.lv-header.is-wide .lv-wide-only {
+  display: flex;
+}
+
+.lv-header:not(.is-wide) .lv-wide-only {
+  display: none;
+}
+
+.lv-header.is-wide .lv-loans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.lv-header.is-wide .lv-dropdown[popover] {
+  position: absolute;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  inset: auto;
+  height: auto;
+  margin: 0;
+  margin-block-start: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.18), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+  min-inline-size: 18rem;
+  overflow: visible;
+}
+
+.lv-header.is-wide .lv-dropdown-loans[popover] {
+  min-inline-size: 24.5rem;
+}
+
+.lv-header.is-wide .lv-dropdown-insurance[popover] {
+  min-inline-size: 20rem;
+}
+
+.lv-header.is-wide .lv-dropdown-resources[popover] {
+  min-inline-size: 17.5rem;
+}
+
+@supports not (position-area: block-end) {
+  .lv-header.is-wide .lv-dropdown[popover] {
+    position: fixed;
+    margin: 0;
+  }
+}
+
+.lv-header.is-wide .lv-dropdown::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 0.625rem;
+}
+
+.lv-header.is-wide .lv-dropdown:not(:is(:popover-open, .\:popover-open, .lv-popover-open)) {
+  display: none;
+}
+
+.lv-header.is-wide .lv-dropdown:is(:popover-open, .\:popover-open, .lv-popover-open) {
+  display: block;
+}
+
+/* Fallback for browsers lacking native :popover-open */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open):not(.lv-popover-open) {
+    display: none;
+  }
+  [popover].lv-popover-open {
+    display: block;
+  }
+}
+
+/* Smooth entry/exit transitions for popovers */
+@media (prefers-reduced-motion: no-preference) {
+  .lv-site-menu[popover],
+  .lv-header.is-wide .lv-dropdown[popover] {
+    opacity: 0;
+    translate: 0 -0.35rem;
+    transition: opacity 0.16s ease, translate 0.16s cubic-bezier(0.16, 1, 0.3, 1), display 0.16s, overlay 0.16s;
+    transition-behavior: allow-discrete;
+  }
+
+  .lv-site-menu[popover]:is(:popover-open, .\:popover-open, .lv-popover-open),
+  .lv-header.is-wide .lv-dropdown[popover]:is(:popover-open, .\:popover-open, .lv-popover-open) {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .lv-nav-link:is(:target-current, .target-current, [aria-current="true"], [aria-current="page"]) {
+    outline: 2px solid Highlight;
+  }
+  .lv-site-menu,
+  .lv-dropdown {
+    border: 1px solid CanvasText;
+  }
+}
