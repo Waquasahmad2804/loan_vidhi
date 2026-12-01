@@ -106,7 +106,7 @@ export default function WhyChooseUs({ onOpenApply }) {
     <section
       ref={sectionRef}
       id="why-us"
-      className="py-20 lg:py-28 bg-gradient-to-b from-[#EBF5FB]/75 via-[#F8FBFF] to-[#EBF8F0]/60 text-slate-900 relative overflow-hidden border-t border-[#0068A8]/15"
+      className="py-10 lg:py-8 lg:py-10 bg-gradient-to-b from-[#EBF5FB]/75 via-[#F8FBFF] to-[#EBF8F0]/60 text-slate-900 relative overflow-hidden border-t border-[#0068A8]/15"
     >
       
       {/* Background Luminous Light Blur Orbs (soft glowing depth in lighter shades) */}
@@ -123,11 +123,11 @@ export default function WhyChooseUs({ onOpenApply }) {
         
         {/* Section Header */}
         <div
-          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ease-out ${
+          className={`text-center max-w-3xl mx-auto mb-8 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-4 border border-[#0068A8]/25 shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-2 border border-[#0068A8]/25 shadow-2xs">
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             <span>Unbeatable Advantages</span>
           </div>
@@ -136,7 +136,7 @@ export default function WhyChooseUs({ onOpenApply }) {
             WHY CHOOSE US ?
           </h2>
 
-          <p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
             Over 50,000 customers trust Loan Vidhi for their personal, home, and business credit requirements. Here is how we make your borrowing journey effortless:
           </p>
         </div>

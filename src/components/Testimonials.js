@@ -91,7 +91,7 @@ export default function Testimonials() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="pt-16 pb-10 lg:pt-20 lg:pb-12 bg-slate-50/70 relative overflow-hidden border-t border-slate-200/70"
+      className="py-8 lg:py-10 bg-slate-50/70 relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-12 left-1/4 w-80 h-80 bg-sky-100/35 rounded-full blur-3xl" />
@@ -101,18 +101,18 @@ export default function Testimonials() {
         
         {/* Section Header */}
         <div
-          className={`text-center max-w-3xl mx-auto mb-16 transition-all duration-700 ease-out ${
+          className={`text-center max-w-3xl mx-auto mb-8 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9E6] text-[#9A6B00] text-xs font-bold uppercase tracking-widest mb-3 border border-[#F7B900]/40 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFF9E6] text-[#9A6B00] text-xs font-bold uppercase tracking-widest mb-2 border border-[#F7B900]/40 shadow-2xs">
             <SparklesIcon className="w-3.5 h-3.5 text-[#E5A000]" />
             Verified Customer Stories
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             TRUSTED BY 50,000+ BORROWERS
           </h2>
-          <p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
             Real stories from individuals and business owners who unlocked their dreams with Loan Vidhi.
           </p>
         </div>

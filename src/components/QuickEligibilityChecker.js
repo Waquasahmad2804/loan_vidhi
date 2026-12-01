@@ -35,25 +35,25 @@ export default function QuickEligibilityChecker({ onOpenApply }) {
   ];
 
   return (
-    <section id="eligibility" className="pt-8 pb-20 lg:pt-10 bg-slate-50/70 text-slate-800 relative overflow-hidden border-b border-slate-200/70">
+    <section id="eligibility" className="py-8 lg:py-10 bg-slate-50/70 text-slate-800 relative overflow-hidden border-b border-slate-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-3 border border-[#0068A8]/20">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-2 border border-[#0068A8]/20">
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             AI-Powered Matchmaking Engine
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             CHECK YOUR LOAN ELIGIBILITY
           </h2>
-          <p className="mt-3 text-slate-600 text-base sm:text-lg">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg">
             Find out how much you can borrow and view real matched bank offers in seconds without impacting your credit score.
           </p>
         </div>
 
         {/* Subtle Light Box */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-sm max-w-5xl mx-auto">
+        <div className="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-sm max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Input Controls (7 cols) */}

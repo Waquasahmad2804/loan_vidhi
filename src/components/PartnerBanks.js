@@ -30,9 +30,9 @@ export default function PartnerBanks() {
   );
 
   return (
-    <section className="pt-8 pb-5 bg-white border-b border-slate-100 overflow-hidden">
+    <section className="pt-5 pb-4 bg-white border-b border-slate-100 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-6">
+        <div className="text-center mb-4">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             COMPARE & CHOOSE FROM 50+ PREMIER LENDING PARTNERS
           </p>

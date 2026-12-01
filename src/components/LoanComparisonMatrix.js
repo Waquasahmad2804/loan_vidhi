@@ -113,7 +113,7 @@ export default function LoanComparisonMatrix({ onOpenApply }) {
     <section
       ref={sectionRef}
       id="comparison"
-      className="pt-20 pb-6 lg:pt-24 lg:pb-8 bg-slate-50/70 relative overflow-hidden border-t border-slate-200/70"
+      className="py-8 lg:py-10 bg-slate-50/70 relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-16 left-1/4 w-96 h-96 bg-sky-100/40 rounded-full blur-3xl" />
@@ -123,18 +123,18 @@ export default function LoanComparisonMatrix({ onOpenApply }) {
         
         {/* Header */}
         <div
-          className={`text-center max-w-3xl mx-auto mb-14 transition-all duration-700 ease-out ${
+          className={`text-center max-w-3xl mx-auto mb-8 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-slate-700 text-xs font-bold uppercase tracking-widest mb-3 border border-slate-200 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white text-slate-700 text-xs font-bold uppercase tracking-widest mb-2 border border-slate-200 shadow-2xs">
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             Complete Market Transparency
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             COMPARE LOAN PRODUCTS AT A GLANCE
           </h2>
-          <p className="mt-3 text-slate-600 text-base sm:text-lg">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg">
             Side-by-side benchmark comparison to help you choose the smartest borrowing strategy.
           </p>
         </div>

@@ -38,14 +38,14 @@ export default function Footer({ onOpenApply }) {
 
   return (
     <footer className="bg-slate-100/95 text-slate-600 text-sm relative border-t border-slate-200/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
 
           {/* Column 1: About Loan Vidhi (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <a href="#" className="inline-block group">
               <img
-                src="/logo.png"
+                src="/logo_final.png"
                 alt="Loan Vidhi"
                 className="h-24 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform"
               />

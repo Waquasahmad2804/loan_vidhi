@@ -104,24 +104,31 @@ export default function Hero({ onOpenApply }) {
   ];
 
   return (
-    <section id="hero" className="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden bg-gradient-to-b from-sky-50/70 via-[#f8fbff] to-slate-50 text-slate-900">
-      {/* Background Luminous Light Blur Orbs (Subtle, Light & Modern) */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[500px] bg-sky-200/45 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[550px] h-[500px] bg-teal-200/40 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-[500px] h-[450px] bg-indigo-100/55 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-20 right-1/4 w-[450px] h-[400px] bg-amber-100/50 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[260px] bg-white/80 rounded-full blur-[90px] pointer-events-none" />
-
-      {/* Subtle micro dot grid for delicate light refraction */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.06)_1px,transparent_1px)] [background-size:26px_26px] pointer-events-none" />
+    <section id="hero" className="relative pt-8 pb-12 lg:pt-10 lg:pb-14 overflow-hidden text-slate-900">
+      <div
+        className="absolute inset-0 bg-[url('/hero_bg.png')] bg-cover bg-no-repeat bg-[70%_top] sm:bg-right-top lg:bg-[right_center] pointer-events-none"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-white/88 via-white/65 to-white/25 sm:from-white/82 sm:via-white/50 sm:to-white/10 lg:to-transparent pointer-events-none"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-sky-50/30 via-transparent to-slate-50 pointer-events-none"
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.04)_1px,transparent_1px)] [background-size:26px_26px] pointer-events-none"
+        aria-hidden
+      />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         
         {/* Top Hero Content */}
-        <div className="text-center max-w-4xl mx-auto mb-16 lg:mb-20">
+        <div className="text-center max-w-4xl mx-auto mb-8 lg:mb-10">
           
           {/* Subtle Live Market Ticker Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-[#0068A8]/20 text-slate-700 text-xs font-semibold mb-6 shadow-xs backdrop-blur-md">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-[#0068A8]/20 text-slate-700 text-xs font-semibold mb-4 shadow-xs backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[#009045] live-pulse" />
             <span className="text-[#0068A8] font-bold tracking-wide">UPDATED:</span>
             <span>Home Loans @ 8.40% • Personal Loans @ 10.25% • 0% Advance Fees</span>
@@ -135,12 +142,12 @@ export default function Hero({ onOpenApply }) {
             </span>
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
             Borrowing made simple, transparent, and fast. Compare pre-qualified offers from 50+ leading banks & NBFCs with instant in-principle sanction and zero paperwork friction.
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <button
               onClick={() => onOpenApply("Personal Loan")}
               className="group relative overflow-hidden w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#0068A8] to-[#0080C0] hover:from-[#005082] hover:to-[#0068A8] shadow-md shadow-[#0068A8]/25 hover:shadow-lg hover:shadow-[#0068A8]/35 ring-1 ring-white/30 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 cursor-pointer"
@@ -168,7 +175,7 @@ export default function Hero({ onOpenApply }) {
           </div>
 
           {/* Trust Highlights */}
-          <div className="mt-10 pt-8 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-slate-600 font-medium">
+          <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-slate-600 font-medium">
             <div className="flex items-center gap-2">
               <CheckCircleIcon className="w-4 h-4 text-[#009045]" />
               <span>Instant Digital In-Principle Sanction</span>

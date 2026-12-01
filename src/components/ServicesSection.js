@@ -209,7 +209,7 @@ export default function ServicesSection({ onOpenApply }) {
   ];
 
   return (
-    <section ref={sectionRef} id="services" className="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <section ref={sectionRef} id="services" className="py-10 lg:py-8 lg:py-10 bg-white relative overflow-hidden">
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-24 left-1/4 w-96 h-96 bg-sky-100/35 rounded-full blur-3xl" />
       <div className="pointer-events-none absolute bottom-20 right-1/4 w-96 h-96 bg-teal-100/35 rounded-full blur-3xl" />
@@ -218,18 +218,18 @@ export default function ServicesSection({ onOpenApply }) {
         
         {/* Section Header */}
         <div
-          className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ease-out ${
+          className={`text-center max-w-3xl mx-auto mb-8 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-3 border border-[#0068A8]/20 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-2 border border-[#0068A8]/20 shadow-2xs">
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             Financing Options For Every Goal
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             OUR SERVICES
           </h2>
-          <p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg leading-relaxed">
             Tailored lending solutions from 50+ partner banks designed to fit your unique financial situation with guaranteed low rates.
           </p>
 

@@ -87,7 +87,7 @@ export default function Navbar({ onOpenApply }) {
           {/* Brand Logo */}
           <a href="#" className="flex items-center group shrink-0">
             <img
-              src="/logo.png"
+              src="/logo_final.png"
               alt="Loan Vidhi"
               className="h-16 sm:h-20 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform"
             />

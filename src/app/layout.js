@@ -3,6 +3,10 @@ import "./globals.css";
 export const metadata = {
   title: "Loan Vidhi | Fast, Transparent & Easy Loans at Lowest Interest Rates",
   description: "Loan Vidhi is your trusted loan partner. Compare and get Personal Loans, Business Loans, Home Loans, and Mortgage Loans with instant approval, minimal documentation, and 50+ banking partners.",
+  icons: {
+    icon: [{ url: "/favicon.ico.png", type: "image/png" }],
+    apple: [{ url: "/favicon.ico.png", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({ children }) {

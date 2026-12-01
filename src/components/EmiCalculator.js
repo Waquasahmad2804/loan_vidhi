@@ -139,7 +139,7 @@ export default function EmiCalculator({ onOpenApply }) {
     <section
       ref={sectionRef}
       id="emi-calculator"
-      className="pt-8 pb-6 lg:pt-10 lg:pb-8 bg-white relative overflow-hidden border-t border-slate-200/70"
+      className="py-8 lg:py-9 bg-white relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Background Glow */}
       <div className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-sky-100/50 rounded-full blur-3xl" />
@@ -152,25 +152,25 @@ export default function EmiCalculator({ onOpenApply }) {
       >
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-3 border border-[#0068A8]/20 shadow-2xs">
+        <div className="text-center max-w-3xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF5FB] text-[#0068A8] text-xs font-bold uppercase tracking-widest mb-2 border border-[#0068A8]/20 shadow-2xs">
             <CalculatorIcon className="w-3.5 h-3.5 text-[#0068A8]" />
             Financial Planning Tool
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             SMART EMI CALCULATOR
           </h2>
-          <p className="mt-3 text-slate-600 text-base sm:text-lg">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg">
             Fine-tune your monthly installments and view your principal vs interest distribution in real time.
           </p>
         </div>
 
         {/* Main Box: Left Light Controls, Right Elevated Summary Card */}
-        <div className="bg-slate-50/85 backdrop-blur-xs rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-md shadow-slate-200/50 max-w-5xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="bg-slate-50/85 backdrop-blur-xs rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-md shadow-slate-200/50 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             
             {/* Left Sliders (7 cols - Clean Light) */}
-            <div className="lg:col-span-7 space-y-7">
+            <div className="lg:col-span-7 space-y-5">
               
               {/* Loan Amount */}
               <div className="group">

@@ -102,7 +102,7 @@ export default function AboutSection({ onOpenApply }) {
   ];
 
   return (
-    <section ref={sectionRef} id="about" className="py-20 lg:py-28 bg-white relative overflow-hidden">
+    <section ref={sectionRef} id="about" className="py-10 lg:py-8 lg:py-10 bg-white relative overflow-hidden">
       {/* Decorative subtle ambient glows */}
       <div className="absolute top-10 right-0 w-80 h-80 bg-sky-100/50 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 left-0 w-80 h-80 bg-teal-100/40 rounded-full blur-3xl pointer-events-none" />
@@ -111,7 +111,7 @@ export default function AboutSection({ onOpenApply }) {
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
         >
           
           {/* Main Card (Loan Vidhi Brand Blue Gradient) */}
@@ -131,12 +131,12 @@ export default function AboutSection({ onOpenApply }) {
                 <span>About Loan Vidhi</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-4">
                 Your Trusted Bridge to <br />
                 <span className="text-[#FFC000]">Smarter & Faster Lending</span>
               </h2>
 
-              <p className="text-sky-50 text-base sm:text-lg leading-relaxed mb-6 font-normal">
+              <p className="text-sky-50 text-base sm:text-lg leading-relaxed mb-4 font-normal">
                 Loan Vidhi was founded with a singular purpose: to make financial borrowing transparent, accessible, and completely stress-free. We eliminate the frustration of endless branch visits, paperwork delays, and ambiguous interest charges.
               </p>
 

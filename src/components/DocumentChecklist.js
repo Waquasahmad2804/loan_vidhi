@@ -110,7 +110,7 @@ export default function DocumentChecklist({ onOpenApply }) {
     <section
       ref={sectionRef}
       id="documents"
-      className="py-20 bg-white relative overflow-hidden border-t border-slate-200/70"
+      className="py-10 bg-white relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-16 left-1/4 w-80 h-80 bg-teal-100/35 rounded-full blur-3xl" />
@@ -120,18 +120,18 @@ export default function DocumentChecklist({ onOpenApply }) {
         
         {/* Header */}
         <div
-          className={`text-center max-w-3xl mx-auto mb-12 transition-all duration-700 ease-out ${
+          className={`text-center max-w-3xl mx-auto mb-8 transition-all duration-700 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF8F0] text-[#009045] text-xs font-bold uppercase tracking-widest mb-3 border border-[#009045]/25 shadow-2xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EBF8F0] text-[#009045] text-xs font-bold uppercase tracking-widest mb-2 border border-[#009045]/25 shadow-2xs">
             <FileTextIcon className="w-3.5 h-3.5 text-[#009045]" />
             Hassle-Free Documentation
           </div>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             DOCUMENT CHECKLIST
           </h2>
-          <p className="mt-3 text-slate-600 text-base sm:text-lg">
+          <p className="mt-2 text-slate-600 text-base sm:text-lg">
             100% digital upload. Select your borrower category to see the simple paperwork required.
           </p>
 
@@ -157,7 +157,7 @@ export default function DocumentChecklist({ onOpenApply }) {
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className={`relative overflow-hidden bg-slate-50/85 backdrop-blur-xs rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-md shadow-slate-200/50 max-w-4xl mx-auto transition-all duration-700 delay-150 ease-out ${
+          className={`relative overflow-hidden bg-slate-50/85 backdrop-blur-xs rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-md shadow-slate-200/50 max-w-4xl mx-auto transition-all duration-700 delay-150 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
