@@ -106,7 +106,9 @@ const SCROLLSPY_SECTIONS = [
 
 export default function Navbar({ onOpenApply }) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isWide, setIsWide] = useState(false);
   const [siteMenuOpen, setSiteMenuOpen] = useState(false);
+  const [openMobileGroup, setOpenMobileGroup] = useState(null);
 
   const uid = useId().replace(/:/g, "");
   const siteMenuId = `lv-site-menu-${uid}`;
@@ -142,9 +144,9 @@ export default function Navbar({ onOpenApply }) {
 
   const getSubmenus = useCallback(() => {
     return [
-      { item: loansItemRef.current, trigger: loansTriggerRef.current, menu: loansMenuRef.current },
-      { item: insuranceItemRef.current, trigger: insuranceTriggerRef.current, menu: insuranceMenuRef.current },
-      { item: resourcesItemRef.current, trigger: resourcesTriggerRef.current, menu: resourcesMenuRef.current },
+      { key: "loans", item: loansItemRef.current, trigger: loansTriggerRef.current, menu: loansMenuRef.current },
+      { key: "insurance", item: insuranceItemRef.current, trigger: insuranceTriggerRef.current, menu: insuranceMenuRef.current },
+      { key: "resources", item: resourcesItemRef.current, trigger: resourcesTriggerRef.current, menu: resourcesMenuRef.current },
     ].filter((entry) => entry.item && entry.trigger && entry.menu);
   }, []);
 
@@ -236,51 +238,42 @@ export default function Navbar({ onOpenApply }) {
       lastHeaderWidthRef.current = currentWidth;
 
       const wasSiteMenuOpen = !wasWide && isPopoverVisible(siteMenu);
+      const submenus = getSubmenus();
+      const prevHidden = submenus.map(({ menu }) => menu.hidden);
 
       header.classList.add("is-measuring");
       header.classList.add("is-wide");
       siteMenu.removeAttribute("popover");
-      siteMenu.classList.remove("lv-popover-open");
-
-      const submenus = getSubmenus();
       submenus.forEach(({ menu }) => {
         menu.removeAttribute("popover");
-        menu.classList.remove("lv-popover-open");
         menu.hidden = true;
       });
 
       const wide = inner.scrollWidth <= inner.clientWidth + 1;
-      isWideRef.current = wide;
 
-      if (wide) {
-        header.classList.add("is-wide");
-        siteMenu.removeAttribute("popover");
-        siteMenu.classList.remove("lv-popover-open");
-        setSiteMenuOpen(false);
-
-        submenus.forEach(({ trigger, menu }) => {
-          menu.setAttribute("popover", "auto");
-          menu.hidden = false;
-          trigger.setAttribute("aria-expanded", "false");
-        });
-      } else {
+      // Restore temporary DOM mutations before React state reconciliation
+      if (!wide) {
         header.classList.remove("is-wide");
         siteMenu.setAttribute("popover", "auto");
-
-        submenus.forEach(({ trigger, menu }) => {
-          menu.removeAttribute("popover");
-          menu.classList.remove("lv-popover-open");
-          menu.style.top = "";
-          menu.style.left = "";
-          menu.hidden = true;
-          trigger.setAttribute("aria-expanded", "false");
+        submenus.forEach(({ menu }, idx) => {
+          menu.hidden = prevHidden[idx];
         });
-
         if (wasSiteMenuOpen) {
           openPopover(siteMenu);
-          setSiteMenuOpen(true);
-        } else {
+        }
+      } else {
+        submenus.forEach(({ menu }) => {
+          menu.setAttribute("popover", "auto");
+          menu.hidden = false;
+        });
+      }
+
+      if (wide !== wasWide) {
+        isWideRef.current = wide;
+        setIsWide(wide);
+        if (wide) {
           setSiteMenuOpen(false);
+          setOpenMobileGroup(null);
         }
       }
 
@@ -309,8 +302,7 @@ export default function Navbar({ onOpenApply }) {
     if (!siteMenu) return;
 
     const handleSiteToggle = (e) => {
-      const open = e.newState === "open";
-      setSiteMenuOpen(open);
+      setSiteMenuOpen(e.newState === "open");
     };
 
     siteMenu.addEventListener("toggle", handleSiteToggle);
@@ -455,34 +447,24 @@ export default function Navbar({ onOpenApply }) {
       closePopover(siteMenu);
       setSiteMenuOpen(false);
     }
+    setOpenMobileGroup(null);
     getSubmenus().forEach(({ trigger, menu }) => {
       if (isWideRef.current) {
         closePopover(menu);
-      } else {
-        menu.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
       }
-      trigger.setAttribute("aria-expanded", "false");
       hoverPreviewRef.current.delete(menu);
     });
   }, [closePopover, getSubmenus]);
 
-  const handleDropdownTriggerClick = (e, triggerRef, menuRef) => {
+  const handleDropdownTriggerClick = (e, groupKey, triggerRef, menuRef) => {
     const trigger = triggerRef.current;
     const menu = menuRef.current;
     if (!trigger || !menu) return;
 
     if (!isWideRef.current) {
       e.preventDefault();
-      const willOpen = menu.hidden;
-      // Close sibling disclosures in mobile menu for neatness
-      getSubmenus().forEach((entry) => {
-        if (entry.menu !== menu) {
-          entry.menu.hidden = true;
-          entry.trigger.setAttribute("aria-expanded", "false");
-        }
-      });
-      menu.hidden = !willOpen;
-      trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      setOpenMobileGroup((prev) => (prev === groupKey ? null : groupKey));
       return;
     }
 
@@ -516,7 +498,6 @@ export default function Navbar({ onOpenApply }) {
     const menu = menuRef.current;
     if (!trigger || !menu) return;
 
-    // Close any sibling hover-previewed dropdown
     getSubmenus().forEach((entry) => {
       if (entry.menu !== menu && isPopoverVisible(entry.menu)) {
         closePopover(entry.menu);
@@ -615,7 +596,7 @@ export default function Navbar({ onOpenApply }) {
       {/* Single-Row Sticky Navigation Header */}
       <header
         ref={headerRef}
-        className={`lv-header sticky top-0 z-50 w-full transition-all duration-300 ${
+        className={`lv-header ${isWide ? "is-wide" : ""} sticky top-0 z-50 w-full transition-all duration-300 ${
           isScrolled
             ? "bg-white/90 backdrop-blur-xl shadow-[0_10px_30px_-12px_rgba(15,23,42,0.14)] border-b border-slate-200/85"
             : "bg-white/95 backdrop-blur-md border-b border-slate-200/65"
@@ -681,6 +662,7 @@ export default function Navbar({ onOpenApply }) {
             <div
               id={siteMenuId}
               ref={siteMenuRef}
+              popover={isWide ? undefined : "auto"}
               className="lv-site-menu bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-3"
             >
               <ul ref={navListRef} className="lv-nav-list flex flex-col gap-0.5">
@@ -701,10 +683,10 @@ export default function Navbar({ onOpenApply }) {
                   <button
                     ref={loansTriggerRef}
                     type="button"
-                    aria-expanded="false"
+                    aria-expanded={!isWide ? openMobileGroup === "loans" : false}
                     aria-controls={loansMenuId}
                     popoverTarget={loansMenuId}
-                    onClick={(e) => handleDropdownTriggerClick(e, loansTriggerRef, loansMenuRef)}
+                    onClick={(e) => handleDropdownTriggerClick(e, "loans", loansTriggerRef, loansMenuRef)}
                     className={dropdownTriggerClass}
                   >
                     <span>Loans</span>
@@ -714,6 +696,8 @@ export default function Navbar({ onOpenApply }) {
                   <div
                     id={loansMenuId}
                     ref={loansMenuRef}
+                    popover={isWide ? "auto" : undefined}
+                    hidden={isWide ? false : openMobileGroup !== "loans"}
                     className="lv-dropdown lv-dropdown-loans ml-3 pl-3 border-l-2 border-[#0068A8]/25 mt-1 mb-1.5 z-50"
                   >
                     <div className="lv-wide-only items-center justify-between px-2.5 pb-2 mb-1.5 border-b border-slate-100">
@@ -784,10 +768,10 @@ export default function Navbar({ onOpenApply }) {
                   <button
                     ref={insuranceTriggerRef}
                     type="button"
-                    aria-expanded="false"
+                    aria-expanded={!isWide ? openMobileGroup === "insurance" : false}
                     aria-controls={insuranceMenuId}
                     popoverTarget={insuranceMenuId}
-                    onClick={(e) => handleDropdownTriggerClick(e, insuranceTriggerRef, insuranceMenuRef)}
+                    onClick={(e) => handleDropdownTriggerClick(e, "insurance", insuranceTriggerRef, insuranceMenuRef)}
                     className={dropdownTriggerClass}
                   >
                     <span>Insurance</span>
@@ -797,6 +781,8 @@ export default function Navbar({ onOpenApply }) {
                   <div
                     id={insuranceMenuId}
                     ref={insuranceMenuRef}
+                    popover={isWide ? "auto" : undefined}
+                    hidden={isWide ? false : openMobileGroup !== "insurance"}
                     className="lv-dropdown lv-dropdown-insurance ml-3 pl-3 border-l-2 border-[#009045]/25 mt-1 mb-1.5 z-50"
                   >
                     <div className="lv-wide-only items-center justify-between px-2.5 pb-2 mb-1.5 border-b border-slate-100">
@@ -871,10 +857,10 @@ export default function Navbar({ onOpenApply }) {
                   <button
                     ref={resourcesTriggerRef}
                     type="button"
-                    aria-expanded="false"
+                    aria-expanded={!isWide ? openMobileGroup === "resources" : false}
                     aria-controls={resourcesMenuId}
                     popoverTarget={resourcesMenuId}
-                    onClick={(e) => handleDropdownTriggerClick(e, resourcesTriggerRef, resourcesMenuRef)}
+                    onClick={(e) => handleDropdownTriggerClick(e, "resources", resourcesTriggerRef, resourcesMenuRef)}
                     className={dropdownTriggerClass}
                   >
                     <span>Resources</span>
@@ -884,6 +870,8 @@ export default function Navbar({ onOpenApply }) {
                   <div
                     id={resourcesMenuId}
                     ref={resourcesMenuRef}
+                    popover={isWide ? "auto" : undefined}
+                    hidden={isWide ? false : openMobileGroup !== "resources"}
                     className="lv-dropdown lv-dropdown-resources ml-3 pl-3 border-l-2 border-slate-200 mt-1 mb-1.5 z-50"
                   >
                     <ul className="space-y-0.5">

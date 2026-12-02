@@ -106,7 +106,7 @@ export default function Hero({ onOpenApply }) {
   return (
     <section id="hero" className="relative pt-8 pb-12 lg:pt-10 lg:pb-14 overflow-hidden text-slate-900">
       <div
-        className="absolute inset-0 bg-[url('/hero_bg.png')] bg-cover bg-no-repeat bg-[70%_top] sm:bg-right-top lg:bg-[right_center] pointer-events-none"
+        className="absolute inset-0 bg-[url('/hero_bg.jpg')] bg-cover bg-no-repeat bg-[70%_top] sm:bg-right-top lg:bg-[right_center] pointer-events-none"
         aria-hidden
       />
       <div
@@ -123,10 +123,10 @@ export default function Hero({ onOpenApply }) {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        
+
         {/* Top Hero Content */}
         <div className="text-center max-w-4xl mx-auto mb-8 lg:mb-10">
-          
+
           {/* Subtle Live Market Ticker Pill */}
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/95 border border-[#0068A8]/20 text-slate-700 text-xs font-semibold mb-4 shadow-xs backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[#009045] live-pulse" />
@@ -204,47 +204,41 @@ export default function Hero({ onOpenApply }) {
                 key={card.title}
                 onMouseEnter={() => setActiveCard(idx)}
                 style={{ transitionDelay: isMounted ? `${idx * 85}ms` : "0ms" }}
-                className={`${card.cardBg} rounded-2xl p-6 transition-all duration-500 ease-out flex flex-col justify-between relative overflow-hidden group border cursor-default ${
-                  isMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-                } ${
-                  isActive
+                className={`${card.cardBg} rounded-2xl p-6 transition-all duration-500 ease-out flex flex-col justify-between relative overflow-hidden group border cursor-default ${isMounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                  } ${isActive
                     ? `-translate-y-2 ${card.activeShadow}`
                     : `shadow-sm hover:shadow-xl hover:-translate-y-2 ${card.borderGlow}`
-                }`}
+                  }`}
               >
                 {/* Top Gradient Accent Bar */}
                 <div
-                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.topBar} transition-opacity duration-500 ${
-                    isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                  }`}
+                  className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.topBar} transition-opacity duration-500 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                    }`}
                 />
 
                 {/* Sweeping Sheen Highlight */}
                 <div
-                  className={`pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 ${
-                    isActive
-                      ? "translate-x-full"
-                      : "-translate-x-full group-hover:translate-x-full"
-                  }`}
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 ${isActive
+                    ? "translate-x-full"
+                    : "-translate-x-full group-hover:translate-x-full"
+                    }`}
                 />
 
                 {/* Decorative inner glow */}
                 <div
-                  className={`absolute -right-6 -top-6 w-32 h-32 rounded-full blur-2xl transition-all duration-500 pointer-events-none ${card.glowBg} ${
-                    isActive
-                      ? "opacity-95 scale-125"
-                      : "opacity-35 group-hover:opacity-95 group-hover:scale-125"
-                  }`}
+                  className={`absolute -right-6 -top-6 w-32 h-32 rounded-full blur-2xl transition-all duration-500 pointer-events-none ${card.glowBg} ${isActive
+                    ? "opacity-95 scale-125"
+                    : "opacity-35 group-hover:opacity-95 group-hover:scale-125"
+                    }`}
                 />
 
                 <div className="relative">
                   <div className="flex items-center justify-between mb-5">
                     <div
-                      className={`p-3 rounded-xl ${card.iconBg} transition-all duration-300 ${
-                        isActive
-                          ? `scale-110 -rotate-6 ${card.iconRing}`
-                          : `group-hover:scale-110 group-hover:-rotate-6`
-                      }`}
+                      className={`p-3 rounded-xl ${card.iconBg} transition-all duration-300 ${isActive
+                        ? `scale-110 -rotate-6 ${card.iconRing}`
+                        : `group-hover:scale-110 group-hover:-rotate-6`
+                        }`}
                     >
                       {card.icon}
                     </div>
@@ -270,9 +264,8 @@ export default function Hero({ onOpenApply }) {
                     {card.stat}
                   </span>
                   <span
-                    className={`font-bold transition-transform duration-300 ${card.arrowColor} ${
-                      isActive ? "translate-x-1.5" : "group-hover:translate-x-1.5"
-                    }`}
+                    className={`font-bold transition-transform duration-300 ${card.arrowColor} ${isActive ? "translate-x-1.5" : "group-hover:translate-x-1.5"
+                      }`}
                   >
                     →
                   </span>
