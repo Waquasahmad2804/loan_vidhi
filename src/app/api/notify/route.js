@@ -113,6 +113,9 @@ export async function POST(request) {
         break;
       }
       case "support": {
+        if (!body.email?.trim()) {
+          return Response.json({ error: "Email required" }, { status: 400 });
+        }
         if (!body.message?.trim()) {
           return Response.json({ error: "Message required" }, { status: 400 });
         }

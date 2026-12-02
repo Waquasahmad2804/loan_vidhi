@@ -1,10 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { PhoneIcon, MailIcon, ClockIcon, ShieldCheckIcon, CheckCircleIcon, ArrowRightIcon } from "./Icons";
+import { PhoneIcon, MailIcon, ClockIcon, MapPinIcon, ShieldCheckIcon, CheckCircleIcon, ArrowRightIcon } from "./Icons";
+
+const OFFICE_ADDRESS =
+  "147 Aam Bagan Road, Sakchi, Jamshedpur, East Singhbhum, Jharkhand, India 831001";
+const OFFICE_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  "147 Aam Bagan Road, Sakchi, Jamshedpur, East Singhbhum, Jharkhand 831001"
+)}`;
 import { notifyQuery } from "@/lib/notifyQuery";
 
-export default function Footer({ onOpenApply }) {
+export default function Footer({ onOpenApply, onOpenContact }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [subscribeError, setSubscribeError] = useState("");
@@ -42,6 +48,7 @@ export default function Footer({ onOpenApply }) {
     { name: "How We Work", href: "#how-it-works" },
     { name: "Customer Reviews", href: "#testimonials" },
     { name: "FAQ", href: "#faq" },
+    { name: "Contact Us", href: "#contact", isContact: true },
   ];
 
   const loanServices = [
@@ -83,6 +90,18 @@ export default function Footer({ onOpenApply }) {
                 <span className="text-slate-700">contact@loanvidhi.com</span>
               </div>
               <div className="flex items-start gap-2.5">
+                <MapPinIcon className="w-4 h-4 text-[#F7B900] shrink-0 mt-0.5" />
+                <a
+                  href={OFFICE_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-700 hover:text-[#0068A8] transition-colors leading-relaxed underline-offset-2 hover:underline"
+                  title="Open in Google Maps"
+                >
+                  {OFFICE_ADDRESS}
+                </a>
+              </div>
+              <div className="flex items-start gap-2.5">
                 <ClockIcon className="w-4 h-4 text-[#009045] shrink-0 mt-0.5" />
                 <span className="text-slate-600">Monday – Saturday: 9:30 AM – 7:00 PM</span>
               </div>
@@ -97,12 +116,22 @@ export default function Footer({ onOpenApply }) {
             <ul className="space-y-2 text-xs">
               {quickLinks.map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-slate-600 hover:text-[#0068A8] transition-colors flex items-center gap-1.5"
-                  >
-                    <span>›</span> {link.name}
-                  </a>
+                  {link.isContact ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenContact?.()}
+                      className="text-slate-600 hover:text-[#0068A8] transition-colors flex items-center gap-1.5 text-left cursor-pointer"
+                    >
+                      <span>›</span> {link.name}
+                    </button>
+                  ) : (
+                    <a
+                      href={link.href}
+                      className="text-slate-600 hover:text-[#0068A8] transition-colors flex items-center gap-1.5"
+                    >
+                      <span>›</span> {link.name}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

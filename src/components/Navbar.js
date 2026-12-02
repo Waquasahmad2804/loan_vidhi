@@ -104,7 +104,7 @@ const SCROLLSPY_SECTIONS = [
   { sectionId: "comparison", href: "#comparison" },
 ];
 
-export default function Navbar({ onOpenApply }) {
+export default function Navbar({ onOpenApply, onOpenContact }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isWide, setIsWide] = useState(false);
   const [siteMenuOpen, setSiteMenuOpen] = useState(false);
@@ -900,6 +900,19 @@ export default function Navbar({ onOpenApply }) {
                     </ul>
                   </div>
                 </li>
+
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeAllMenus();
+                      onOpenContact?.();
+                    }}
+                    className={`${topLinkClass} text-left cursor-pointer`}
+                  >
+                    Contact Us
+                  </button>
+                </li>
               </ul>
 
               {/* Collapsed Menu Footer CTAs */}
@@ -942,6 +955,13 @@ export default function Navbar({ onOpenApply }) {
 
           {/* Desktop Action CTAs */}
           <div className="lv-header-actions shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenContact?.()}
+              className="hidden xl:inline-flex px-3 py-2 text-xs font-bold whitespace-nowrap text-slate-700 hover:text-[#0068A8] hover:bg-slate-100 rounded-xl transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0068A8] cursor-pointer"
+            >
+              Contact Us
+            </button>
             <a
               href="#eligibility"
               className="px-3.5 py-2 text-xs font-bold whitespace-nowrap text-[#0068A8] bg-[#EBF5FB] hover:bg-[#DCEEFB] rounded-xl border border-[#0068A8]/20 transition-all hover:-translate-y-0.5 flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0068A8]"

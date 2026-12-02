@@ -18,10 +18,13 @@ import Testimonials from "@/components/Testimonials";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
 import ApplyModal from "@/components/ApplyModal";
+import ContactSection from "@/components/ContactSection";
+import ContactModal from "@/components/ContactModal";
 import FloatingWidget from "@/components/FloatingWidget";
 
 export default function Home() {
   const [applyModalOpen, setApplyModalOpen] = useState(false);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
   const [selectedLoanType, setSelectedLoanType] = useState("Personal Loan");
   const [prefilledAmount, setPrefilledAmount] = useState("");
 
@@ -37,10 +40,18 @@ export default function Home() {
     setApplyModalOpen(false);
   };
 
+  const handleOpenContact = () => {
+    setContactModalOpen(true);
+  };
+
+  const handleCloseContact = () => {
+    setContactModalOpen(false);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#fafbfc] text-slate-800 selection:bg-[#0068A8] selection:text-white">
       {/* Sticky Subtle & Light Navbar */}
-      <Navbar onOpenApply={handleOpenApply} />
+      <Navbar onOpenApply={handleOpenApply} onOpenContact={handleOpenContact} />
 
       {/* Main Content */}
       <main className="flex-1">
@@ -84,10 +95,12 @@ export default function Home() {
 
         {/* Frequently Asked Questions */}
         <FaqSection />
+
+        <ContactSection onOpenContact={handleOpenContact} />
       </main>
 
       {/* Subtle Light Footer */}
-      <Footer onOpenApply={handleOpenApply} />
+      <Footer onOpenApply={handleOpenApply} onOpenContact={handleOpenContact} />
 
       {/* Interactive 2-Step Application Modal in Light Style */}
       <ApplyModal
@@ -96,6 +109,8 @@ export default function Home() {
         defaultLoanType={selectedLoanType}
         prefilledAmount={prefilledAmount}
       />
+
+      <ContactModal isOpen={contactModalOpen} onClose={handleCloseContact} />
 
       {/* Sticky Floating WhatsApp / Live Advisor Widget */}
       <FloatingWidget onOpenApply={handleOpenApply} />
