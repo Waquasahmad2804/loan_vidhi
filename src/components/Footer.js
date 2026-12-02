@@ -2,16 +2,33 @@
 
 import React, { useState } from "react";
 import { PhoneIcon, MailIcon, ClockIcon, ShieldCheckIcon, CheckCircleIcon, ArrowRightIcon } from "./Icons";
+import { notifyQuery } from "@/lib/notifyQuery";
 
 export default function Footer({ onOpenApply }) {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribeError, setSubscribeError] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (email.trim()) {
+    const trimmed = email.trim();
+    if (!trimmed) return;
+
+    setSubscribeError("");
+    setIsSubscribing(true);
+    try {
+      await notifyQuery({
+        type: "newsletter",
+        email: trimmed,
+        source: "Footer newsletter",
+      });
       setSubscribed(true);
       setEmail("");
+    } catch (err) {
+      setSubscribeError(err.message || "Could not subscribe. Please try again.");
+    } finally {
+      setIsSubscribing(false);
     }
   };
 
@@ -133,15 +150,20 @@ export default function Footer({ onOpenApply }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full px-3 py-2 text-xs rounded-l-xl bg-white border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0068A8]"
+                    disabled={isSubscribing}
+                    className="w-full px-3 py-2 text-xs rounded-l-xl bg-white border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#0068A8] disabled:opacity-60"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 bg-[#0068A8] hover:bg-[#005082] text-white font-bold text-xs rounded-r-xl transition-colors cursor-pointer shrink-0"
+                    disabled={isSubscribing}
+                    className="px-4 py-2 bg-[#0068A8] hover:bg-[#005082] text-white font-bold text-xs rounded-r-xl transition-colors cursor-pointer shrink-0 disabled:opacity-60"
                   >
-                    Join
+                    {isSubscribing ? "…" : "Join"}
                   </button>
                 </div>
+                {subscribeError && (
+                  <p className="text-[11px] text-[#DE1E4F] font-medium">{subscribeError}</p>
+                )}
               </form>
             )}
 

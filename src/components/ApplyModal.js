@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { CloseIcon, ShieldCheckIcon, CheckCircleIcon, SparklesIcon, ArrowRightIcon, LockClosedIcon } from "./Icons";
+import { notifyQuery } from "@/lib/notifyQuery";
 
 export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Personal Loan", prefilledAmount }) {
   const [step, setStep] = useState(1);
@@ -18,6 +19,8 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
 
   const [submitted, setSubmitted] = useState(false);
   const [applicationId, setApplicationId] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     if (defaultLoanType) {
@@ -32,6 +35,8 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
     if (!isOpen) {
       setSubmitted(false);
       setStep(1);
+      setSubmitError("");
+      setIsSubmitting(false);
     }
   }, [isOpen]);
 
@@ -47,29 +52,42 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
     setStep(2);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError("");
     const randomId = "LV-" + Math.floor(100000 + Math.random() * 900000);
-    setApplicationId(randomId);
-    setSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      await notifyQuery({
+        type: "loan_application",
+        applicationId: randomId,
+        ...formData,
+      });
+      setApplicationId(randomId);
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err.message || "Could not submit your application. Please try again or call us.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/40 backdrop-blur-sm overflow-y-auto overscroll-contain">
+      <div className="relative w-full max-w-lg min-w-0 my-auto bg-white rounded-3xl shadow-xl border border-slate-200 max-h-[calc(100dvh-2rem)] flex flex-col">
         
         {/* Header Ribbon - Subtle & Light */}
-        <div className="bg-slate-50 p-6 text-slate-900 flex items-center justify-between border-b border-slate-200/80">
-          <div>
-            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0068A8] mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#009045] live-pulse" />
-              <span>Instant Digital Sanction Desk</span>
+        <div className="bg-slate-50 p-4 sm:p-6 text-slate-900 flex items-start justify-between gap-3 border-b border-slate-200/80 shrink-0">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#0068A8] mb-1">
+              <span className="w-2 h-2 rounded-full bg-[#009045] live-pulse shrink-0" />
+              <span className="truncate">Loan Vidhi Application Desk</span>
             </div>
-            <h3 className="text-xl font-extrabold tracking-tight text-slate-900">Fast Loan Application</h3>
+            <h3 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">Fast Loan Application</h3>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -77,7 +95,7 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
 
         {/* Progress Bar (if not submitted) */}
         {!submitted && (
-          <div className="bg-slate-50/50 px-6 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-400 border-b border-slate-100">
+          <div className="bg-slate-50/50 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-semibold text-slate-400 border-b border-slate-100 shrink-0">
             <span className={step >= 1 ? "text-[#0068A8] font-bold" : ""}>
               1. Loan Requirements {step === 1 ? "●" : "✓"}
             </span>
@@ -89,39 +107,41 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
         )}
 
         {/* Form Body */}
-        <div className="p-6 sm:p-8">
+        <div className="p-4 sm:p-6 lg:p-8 overflow-y-auto overflow-x-hidden min-w-0 flex-1">
           {submitted ? (
-            <div className="text-center py-4">
+            <div className="text-center py-2 sm:py-4 min-w-0">
               <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-emerald-200 shadow-2xs">
                 <CheckCircleIcon className="w-10 h-10" />
               </div>
-              <h4 className="text-2xl font-black text-slate-900">Application Approved in Principle!</h4>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2">
-                Congratulations <span className="font-bold text-slate-900">{formData.name}</span>! Your pre-qualification has been verified by our automated engine.
+              <h4 className="text-xl sm:text-2xl font-black text-slate-900 leading-tight px-1">Application Received!</h4>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 px-1 break-words">
+                Thank you, <span className="font-bold text-slate-900">{formData.name}</span>! Our counsellor will get back to you shortly.
               </p>
               
-              <div className="mt-5 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-left space-y-2">
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500">Application Reference ID:</span>
-                  <span className="font-mono font-black text-sky-700 text-sm">{applicationId}</span>
+              <div className="mt-5 p-4 bg-slate-50 rounded-2xl border border-slate-200 text-left space-y-3 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-0.5 text-xs min-w-0">
+                  <span className="text-slate-500 shrink-0">Application Reference ID:</span>
+                  <span className="font-mono font-black text-sky-700 text-sm break-all sm:text-right">{applicationId}</span>
                 </div>
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500">Loan Product:</span>
-                  <span className="font-bold text-slate-800">{formData.loanType}</span>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-0.5 text-xs min-w-0">
+                  <span className="text-slate-500 shrink-0">Product:</span>
+                  <span className="font-bold text-slate-800 break-words sm:text-right sm:max-w-[58%]">{formData.loanType}</span>
                 </div>
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500">Loan Amount:</span>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 text-xs">
+                  <span className="text-slate-500">Amount:</span>
                   <span className="font-black text-sky-800 text-sm">₹{Number(formData.amount).toLocaleString("en-IN")}</span>
                 </div>
-                <div className="flex justify-between items-center text-xs">
-                  <span className="text-slate-500">Assigned Relationship Manager:</span>
-                  <span className="font-semibold text-slate-800">Priority Banking Desk</span>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-0.5 text-xs min-w-0">
+                  <span className="text-slate-500 shrink-0">Counsellor desk:</span>
+                  <span className="font-semibold text-slate-800 sm:text-right">Loan Vidhi Team</span>
                 </div>
               </div>
 
-              <div className="mt-5 p-3.5 bg-teal-50 border border-teal-200 rounded-xl text-xs text-teal-900 flex items-start gap-2.5 text-left">
+              <div className="mt-5 p-3.5 bg-teal-50 border border-teal-200 rounded-xl text-xs text-teal-900 flex items-start gap-2.5 text-left min-w-0">
                 <ShieldCheckIcon className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-                <span>Our senior loan advisor will contact you within <strong>15 minutes</strong> on <strong>{formData.mobile}</strong> to present your matched bank sanction offers.</span>
+                <span className="break-words min-w-0">
+                  A Loan Vidhi counsellor will call you on <strong>{formData.mobile}</strong> to discuss your requirements and next steps.
+                </span>
               </div>
 
               <button
@@ -286,20 +306,26 @@ export default function ApplyModal({ isOpen, onClose, defaultLoanType = "Persona
                 </div>
               </div>
 
+              {submitError && (
+                <p className="text-xs text-center text-[#DE1E4F] font-semibold px-1">{submitError}</p>
+              )}
+
               <div className="flex items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="w-1/3 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-1/3 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                 >
                   Back
                 </button>
                 <button
                   type="submit"
-                  className="w-2/3 py-3.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-2/3 py-3.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                  <span>Submit Application</span>
-                  <ArrowRightIcon className="w-4 h-4 text-white" />
+                  <span>{isSubmitting ? "Submitting…" : "Submit Application"}</span>
+                  {!isSubmitting && <ArrowRightIcon className="w-4 h-4 text-white" />}
                 </button>
               </div>
 
