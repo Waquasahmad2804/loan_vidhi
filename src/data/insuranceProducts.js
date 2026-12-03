@@ -36,3 +36,38 @@ export const INSURANCE_PRODUCTS = [
     iconKey: "home",
   },
 ];
+
+export const INSURANCE_TYPE_NAMES = INSURANCE_PRODUCTS.map((p) => p.name);
+
+export function isInsuranceProduct(name) {
+  return INSURANCE_TYPE_NAMES.includes(name);
+}
+
+/** Simple step-1 options per insurance line (label + values). */
+export const INSURANCE_DETAIL_OPTIONS = {
+  "Life Insurance": {
+    label: "Plan type",
+    default: "Term plan",
+    options: ["Term plan", "Traditional plan", "Not sure — need advice"],
+  },
+  "Health Insurance": {
+    label: "Who to cover",
+    default: "Individual",
+    options: ["Individual", "Family floater", "Parents / senior citizen"],
+  },
+  "Motor Insurance": {
+    label: "Vehicle type",
+    default: "Car",
+    options: ["Car", "Two-wheeler", "Commercial vehicle"],
+  },
+  "Travel Insurance": {
+    label: "Trip type",
+    default: "Domestic",
+    options: ["Domestic", "International"],
+  },
+  "Home Insurance": {
+    label: "What to cover",
+    default: "Owned home",
+    options: ["Owned home", "Rented home", "Contents only"],
+  },
+};

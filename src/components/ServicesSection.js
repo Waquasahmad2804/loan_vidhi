@@ -226,7 +226,7 @@ export default function ServicesSection({ onOpenApply }) {
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             Financing Options For Every Goal
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             OUR SERVICES
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg leading-relaxed">
@@ -313,7 +313,7 @@ export default function ServicesSection({ onOpenApply }) {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-1">
+                  <h3 className="text-lg font-bold text-slate-900 tracking-tight mb-1">
                     {service.title}
                   </h3>
                   <p className="text-xs text-slate-500 mb-5 font-medium">

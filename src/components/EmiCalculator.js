@@ -157,7 +157,7 @@ export default function EmiCalculator({ onOpenApply }) {
             <CalculatorIcon className="w-3.5 h-3.5 text-[#0068A8]" />
             Financial Planning Tool
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             SMART EMI CALCULATOR
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg">
@@ -297,7 +297,7 @@ export default function EmiCalculator({ onOpenApply }) {
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0068A8] block">
                   Estimated Monthly Installment (EMI)
                 </span>
-                <div className="text-3xl sm:text-4xl font-black mt-2 text-slate-900 tabular-nums tracking-tight">
+                <div className="text-2xl sm:text-3xl font-black mt-2 text-slate-900 tabular-nums tracking-tight">
                   ₹{animatedEmi.toLocaleString("en-IN")}
                   <span className="text-xs font-semibold text-slate-500 ml-1.5">/ month</span>
                 </div>

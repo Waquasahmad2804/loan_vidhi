@@ -16,7 +16,7 @@ export default function MidBanner({ onOpenApply }) {
           Quick & Transparent Lending
         </div>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">
           BORROWING MADE{" "}
           <span className="bg-gradient-to-r from-[#0068A8] to-[#DE1E4F] bg-clip-text text-transparent">
             EASY WITH LOAN VIDHI

@@ -66,7 +66,7 @@ export default function ContactModal({ isOpen, onClose }) {
               <MailIcon className="w-5 h-5 shrink-0" />
               <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">Loan Vidhi Support</span>
             </div>
-            <h2 id="contact-modal-title" className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+            <h2 id="contact-modal-title" className="text-base sm:text-lg font-black text-slate-900 tracking-tight">
               Contact Us
             </h2>
             <p className="text-xs text-slate-500 mt-1 font-medium">We typically respond within one business day.</p>
@@ -87,7 +87,7 @@ export default function ContactModal({ isOpen, onClose }) {
               <div className="w-14 h-14 mx-auto rounded-full bg-[#EBF8F0] flex items-center justify-center mb-4">
                 <CheckCircleIcon className="w-8 h-8 text-[#009045]" />
               </div>
-              <h3 className="text-lg font-black text-slate-900 mb-2">Message Sent!</h3>
+              <h3 className="text-base font-black text-slate-900 mb-2">Message Sent!</h3>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Thank you for reaching out. Our team has received your email and will reply to{" "}
                 <strong className="text-slate-800">{formData.email}</strong> shortly.

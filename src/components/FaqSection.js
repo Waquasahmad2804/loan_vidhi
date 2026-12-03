@@ -54,7 +54,7 @@ export default function FaqSection() {
     <section
       ref={sectionRef}
       id="faq"
-      className="py-8 lg:py-10 bg-white relative overflow-hidden border-t border-slate-200/70"
+      className="py-8 lg:pt-10 lg:pb-6 bg-white relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-12 left-1/4 w-80 h-80 bg-sky-100/35 rounded-full blur-3xl" />
@@ -72,7 +72,7 @@ export default function FaqSection() {
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             Clear Answers
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             FREQUENTLY ASKED QUESTIONS
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg">

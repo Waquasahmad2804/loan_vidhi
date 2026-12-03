@@ -96,7 +96,7 @@ export default function HowItWorks({ onOpenApply }) {
     <section
       ref={sectionRef}
       id="how-it-works"
-      className="py-8 lg:py-10 lg:pb-24 bg-slate-50/70 relative overflow-hidden border-t border-slate-200/70"
+      className="py-8 lg:py-10 lg:pb-10 bg-slate-50/70 relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-16 left-1/4 w-80 h-80 bg-amber-100/35 rounded-full blur-3xl" />
@@ -114,7 +114,7 @@ export default function HowItWorks({ onOpenApply }) {
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             Seamless 3-Step Process
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             HOW WE WORK ?
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
@@ -180,7 +180,7 @@ export default function HowItWorks({ onOpenApply }) {
                       {st.icon}
                     </div>
                     <span
-                      className={`text-4xl font-black transition-all duration-300 ${
+                      className={`text-3xl font-black transition-all duration-300 ${
                         isActive
                           ? `${st.stepActiveText} scale-110`
                           : "text-slate-200 group-hover:text-sky-200 group-hover:scale-110"
@@ -227,7 +227,7 @@ export default function HowItWorks({ onOpenApply }) {
 
         {/* Action Button at bottom */}
         <div
-          className={`text-center mt-8 transition-all duration-700 delay-300 ease-out ${
+          className={`text-center mt-6 lg:mt-7 transition-all duration-700 delay-300 ease-out ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >

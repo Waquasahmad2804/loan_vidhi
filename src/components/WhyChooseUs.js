@@ -132,7 +132,7 @@ export default function WhyChooseUs({ onOpenApply }) {
             <span>Unbeatable Advantages</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             WHY CHOOSE US ?
           </h2>
 
@@ -193,7 +193,7 @@ export default function WhyChooseUs({ onOpenApply }) {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-extrabold tracking-tight text-slate-900 mb-2.5 leading-snug">
+                  <h3 className="text-lg font-extrabold tracking-tight text-slate-900 mb-2.5 leading-snug">
                     {pt.title}
                   </h3>
 
@@ -239,7 +239,7 @@ export default function WhyChooseUs({ onOpenApply }) {
               <div className="w-12 h-12 rounded-2xl bg-slate-950/15 flex items-center justify-center font-bold text-xl mb-5 ring-1 ring-slate-950/20 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300">
                 ★
               </div>
-              <h3 className="text-xl font-black tracking-tight mb-2 text-slate-950">
+              <h3 className="text-lg font-black tracking-tight mb-2 text-slate-950">
                 Ready to Experience the Difference?
               </h3>
               <p className="text-slate-900/90 text-xs sm:text-sm leading-relaxed font-medium">

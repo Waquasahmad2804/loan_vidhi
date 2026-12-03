@@ -110,7 +110,7 @@ export default function DocumentChecklist({ onOpenApply }) {
     <section
       ref={sectionRef}
       id="documents"
-      className="py-10 bg-white relative overflow-hidden border-t border-slate-200/70"
+      className="pt-6 pb-8 lg:pt-8 lg:pb-10 bg-white relative overflow-hidden border-t border-slate-200/70"
     >
       {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute top-16 left-1/4 w-80 h-80 bg-teal-100/35 rounded-full blur-3xl" />
@@ -128,7 +128,7 @@ export default function DocumentChecklist({ onOpenApply }) {
             <FileTextIcon className="w-3.5 h-3.5 text-[#009045]" />
             Hassle-Free Documentation
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             DOCUMENT CHECKLIST
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg">
@@ -167,7 +167,7 @@ export default function DocumentChecklist({ onOpenApply }) {
 
           <div className="relative flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200/80 gap-3">
             <div>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900">
+              <h3 className="text-lg sm:text-xl font-black text-slate-900">
                 {current.title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 mt-0.5">

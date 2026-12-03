@@ -109,7 +109,7 @@ export default function Testimonials() {
             <SparklesIcon className="w-3.5 h-3.5 text-[#E5A000]" />
             Verified Customer Stories
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             TRUSTED BY 50,000+ BORROWERS
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg leading-relaxed font-normal">

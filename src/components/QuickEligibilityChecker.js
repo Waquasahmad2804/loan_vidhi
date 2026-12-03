@@ -44,7 +44,7 @@ export default function QuickEligibilityChecker({ onOpenApply }) {
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             AI-Powered Matchmaking Engine
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             CHECK YOUR LOAN ELIGIBILITY
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg">
@@ -164,7 +164,7 @@ export default function QuickEligibilityChecker({ onOpenApply }) {
                   </span>
                 </div>
 
-                <div className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                   ₹{maxEligibleAmount.toLocaleString("en-IN")}
                 </div>
                 <p className="text-xs text-slate-500 mt-1">

@@ -135,7 +135,7 @@ export default function Hero({ onOpenApply }) {
           </div>
 
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.12]">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-[1.12]">
             MAKE YOUR DREAMS COME TRUE WITH{" "}
             <span className="bg-gradient-to-r from-[#0068A8] via-[#0080C0] to-[#DE1E4F] bg-clip-text text-transparent">
               LOAN VIDHI
@@ -251,7 +251,7 @@ export default function Hero({ onOpenApply }) {
                   <div className={`text-[11px] font-bold uppercase tracking-wider ${card.subtitleColor} mb-1.5`}>
                     {card.subtitle}
                   </div>
-                  <h3 className="text-xl font-extrabold tracking-tight text-slate-900 mb-2.5 leading-snug">
+                  <h3 className="text-lg font-extrabold tracking-tight text-slate-900 mb-2.5 leading-snug">
                     {card.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">

@@ -131,7 +131,7 @@ export default function AboutSection({ onOpenApply }) {
                 <span>About Loan Vidhi</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight mb-4">
                 Your Trusted Bridge to <br />
                 <span className="text-[#FFC000]">Smarter & Faster Lending</span>
               </h2>
@@ -260,7 +260,7 @@ export default function AboutSection({ onOpenApply }) {
                     </div>
                     <div className="relative">
                       <div
-                        className={`text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums transition-colors duration-300 ${
+                        className={`text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums transition-colors duration-300 ${
                           isActive ? "text-[#0068A8]" : "text-slate-900 group-hover:text-[#0068A8]"
                         }`}
                       >

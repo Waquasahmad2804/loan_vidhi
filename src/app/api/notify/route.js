@@ -59,6 +59,53 @@ function buildLoanApplicationEmail(body) {
   return { subject, text, html };
 }
 
+function buildInsuranceQuoteEmail(body) {
+  const {
+    applicationId,
+    insuranceType,
+    coverAmount,
+    coverDetail,
+    name,
+    mobile,
+    email,
+    city,
+  } = body;
+
+  const subject = `[Loan Vidhi] Insurance quote — ${insuranceType} (${applicationId})`;
+  const text = [
+    `New insurance quote request`,
+    ``,
+    `Reference ID: ${applicationId}`,
+    `Plan: ${insuranceType}`,
+    `Cover amount: ₹${Number(coverAmount).toLocaleString("en-IN")}`,
+    `Detail: ${coverDetail}`,
+    ``,
+    `Name: ${name}`,
+    `Mobile: ${mobile}`,
+    `Email: ${email}`,
+    `City: ${city}`,
+    ``,
+    `Submitted at: ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST`,
+  ].join("\n");
+
+  const html = `
+    <h2 style="color:#009045;font-family:sans-serif;">Insurance quote request</h2>
+    <table style="font-family:sans-serif;font-size:14px;line-height:1.6;">
+      <tr><td><strong>Reference ID</strong></td><td>${escapeHtml(applicationId)}</td></tr>
+      <tr><td><strong>Plan</strong></td><td>${escapeHtml(insuranceType)}</td></tr>
+      <tr><td><strong>Cover amount</strong></td><td>₹${escapeHtml(Number(coverAmount).toLocaleString("en-IN"))}</td></tr>
+      <tr><td><strong>Detail</strong></td><td>${escapeHtml(coverDetail)}</td></tr>
+      <tr><td colspan="2"><hr/></td></tr>
+      <tr><td><strong>Name</strong></td><td>${escapeHtml(name)}</td></tr>
+      <tr><td><strong>Mobile</strong></td><td>${escapeHtml(mobile)}</td></tr>
+      <tr><td><strong>Email</strong></td><td>${escapeHtml(email)}</td></tr>
+      <tr><td><strong>City</strong></td><td>${escapeHtml(city)}</td></tr>
+    </table>
+  `;
+
+  return { subject, text, html };
+}
+
 function buildNewsletterEmail(body) {
   const { email, source = "Footer newsletter" } = body;
   const subject = `[Loan Vidhi] Newsletter signup — ${email}`;
@@ -103,6 +150,23 @@ export async function POST(request) {
           return Response.json({ error: "Missing required fields" }, { status: 400 });
         }
         payload = buildLoanApplicationEmail(body);
+        break;
+      }
+      case "insurance_quote": {
+        const required = [
+          "applicationId",
+          "insuranceType",
+          "coverAmount",
+          "coverDetail",
+          "name",
+          "mobile",
+          "email",
+          "city",
+        ];
+        if (required.some((key) => !body[key] && body[key] !== 0)) {
+          return Response.json({ error: "Missing required fields" }, { status: 400 });
+        }
+        payload = buildInsuranceQuoteEmail(body);
         break;
       }
       case "newsletter": {

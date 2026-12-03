@@ -131,7 +131,7 @@ export default function LoanComparisonMatrix({ onOpenApply }) {
             <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F]" />
             Complete Market Transparency
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             COMPARE LOAN PRODUCTS AT A GLANCE
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg">

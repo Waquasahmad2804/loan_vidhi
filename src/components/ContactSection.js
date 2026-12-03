@@ -36,18 +36,18 @@ export default function ContactSection({ onOpenContact }) {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#F3F8FC]/80 to-white border-t border-slate-200/60 scroll-mt-24"
+      className="pt-6 pb-8 lg:pt-7 lg:pb-10 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#F3F8FC]/80 to-white border-t border-slate-200/60 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto">
         <div
-          className={`text-center mb-8 transition-all duration-700 ${
+          className={`text-center mb-6 lg:mb-7 transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}
         >
           <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#0068A8] mb-2">
             Get in touch
           </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Contact Us</h2>
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Contact Us</h2>
           <p className="mt-2 text-sm text-slate-600 max-w-2xl mx-auto font-medium">
             Questions about loans, insurance, or your application? Reach our Jamshedpur desk by phone, email, or send us
             a message — we&apos;ll get back to you promptly.
@@ -121,7 +121,7 @@ export default function ContactSection({ onOpenContact }) {
 
           <div className="lg:col-span-7 flex">
             <div className="w-full rounded-3xl border border-slate-200/90 bg-gradient-to-br from-[#EBF5FB]/60 via-white to-[#EBF8F0]/40 p-6 sm:p-8 shadow-sm flex flex-col justify-center">
-              <h3 className="text-lg font-black text-slate-900 mb-2">Send us a message</h3>
+              <h3 className="text-base font-black text-slate-900 mb-2">Send us a message</h3>
               <p className="text-sm text-slate-600 mb-6 leading-relaxed">
                 Use the form to share your email, subject, and message. It goes straight to our team inbox so a
                 counsellor can reply to you.

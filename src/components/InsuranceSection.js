@@ -65,7 +65,7 @@ export default function InsuranceSection({ onOpenApply }) {
             <ShieldCheckIcon className="w-3.5 h-3.5" />
             Protection Plans
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-tight">
             INSURANCE SOLUTIONS
           </h2>
           <p className="mt-2 text-slate-600 text-base sm:text-lg">
@@ -88,7 +88,7 @@ export default function InsuranceSection({ onOpenApply }) {
                   <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-4 shadow-md ${style.iconBg}`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-extrabold text-slate-900 tracking-tight mb-1">{product.name}</h3>
+                  <h3 className="text-base font-extrabold text-slate-900 tracking-tight mb-1">{product.name}</h3>
                   <p className="text-xs text-slate-600 mb-3 leading-relaxed">{product.tagline}</p>
                   <span className={`inline-block text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-md border mb-4 ${style.badge}`}>
                     {product.highlight}
