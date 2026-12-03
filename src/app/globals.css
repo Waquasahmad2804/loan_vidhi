@@ -246,6 +246,14 @@ article[id] {
   white-space: nowrap;
 }
 
+@media (min-width: 1024px) {
+  .lv-header-inner > nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+  }
+}
+
 .lv-menu-btn {
   anchor-name: --lv-menu-btn;
 }
@@ -306,7 +314,34 @@ article[id] {
   display: none;
 }
 
-/* Wide inline layout toggled dynamically by ResizeObserver */
+/* Wide inline layout: viewport ≥1024px (match Navbar) + .is-wide from JS for popover state */
+@media (min-width: 1024px) {
+  .lv-header .lv-menu-btn,
+  .lv-header.is-wide .lv-menu-btn {
+    display: none;
+  }
+
+  .lv-header .lv-mobile-only,
+  .lv-header .lv-mobile-apply,
+  .lv-header.is-wide .lv-mobile-only,
+  .lv-header.is-wide .lv-mobile-apply {
+    display: none;
+  }
+
+  .lv-header .lv-header-actions,
+  .lv-header.is-wide .lv-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .lv-header .lv-header-actions {
+    display: none;
+  }
+}
+
 .lv-header.is-wide .lv-menu-btn {
   display: none;
 }
@@ -320,6 +355,50 @@ article[id] {
   display: flex;
   align-items: center;
   gap: 0.625rem;
+}
+
+@media (min-width: 1024px) {
+  .lv-header .lv-site-menu,
+  .lv-header.is-wide .lv-site-menu {
+    position: static;
+    display: flex !important;
+    align-items: center;
+    gap: 0.125rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    translate: none;
+  }
+
+  .lv-header .lv-site-menu::backdrop,
+  .lv-header.is-wide .lv-site-menu::backdrop {
+    display: none;
+  }
+
+  .lv-header .lv-nav-list,
+  .lv-header.is-wide .lv-nav-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.0625rem;
+  }
+
+  .lv-header .lv-nav-list > li > :is(a, button),
+  .lv-header.is-wide .lv-nav-list > li > :is(a, button) {
+    width: auto;
+    padding-inline: 0.5rem;
+    font-size: 12.5px;
+  }
 }
 
 .lv-header.is-wide .lv-site-menu {
@@ -359,70 +438,87 @@ article[id] {
   display: none !important;
 }
 
-.lv-header.is-wide .lv-wide-only {
-  display: flex;
+.lv-header,
+.lv-header-inner {
+  overflow: visible;
 }
 
 .lv-header:not(.is-wide) .lv-wide-only {
   display: none;
 }
 
-.lv-header.is-wide .lv-loans-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem;
-}
-
-.lv-header.is-wide .lv-dropdown[popover] {
-  position: absolute;
-  position-area: block-end span-inline-end;
-  position-try-fallbacks: flip-block, flip-inline;
-  inset: auto;
-  height: auto;
-  margin: 0;
-  margin-block-start: 0.5rem;
-  padding: 0.625rem;
-  border-radius: 1rem;
-  background-color: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.18), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
-  min-inline-size: 18rem;
-  overflow: visible;
-}
-
-.lv-header.is-wide .lv-dropdown-loans[popover] {
-  min-inline-size: 24.5rem;
-}
-
-.lv-header.is-wide .lv-dropdown-insurance[popover] {
-  min-inline-size: 20rem;
-}
-
-.lv-header.is-wide .lv-dropdown-resources[popover] {
-  min-inline-size: 17.5rem;
-}
-
-@supports not (position-area: block-end) {
-  .lv-header.is-wide .lv-dropdown[popover] {
-    position: fixed;
-    margin: 0;
+/* —— Mobile / collapsed: accordion submenus —— */
+@media (max-width: 1023.98px) {
+  .lv-nav-dropdown > .lv-dropdown-panel {
+    position: static;
+    z-index: auto;
   }
 }
 
-.lv-header.is-wide .lv-dropdown::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 100%;
-  block-size: 0.625rem;
-}
+/* —— Desktop: hover + keyboard focus dropdowns (in-flow, not popover) —— */
+@media (min-width: 1024px) {
+  .lv-header .lv-wide-only,
+  .lv-header.is-wide .lv-wide-only {
+    display: flex;
+  }
 
-.lv-header.is-wide .lv-dropdown:not(:is(:popover-open, .\:popover-open, .lv-popover-open)) {
-  display: none;
-}
+  .lv-nav-dropdown {
+    position: relative;
+  }
 
-.lv-header.is-wide .lv-dropdown:is(:popover-open, .\:popover-open, .lv-popover-open) {
-  display: block;
+  .lv-nav-dropdown > .lv-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 80;
+    display: none;
+    margin: 0;
+    padding: 0.625rem;
+    border-left-width: 0;
+    margin-left: 0;
+    padding-left: 0.625rem;
+    min-width: 18rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1rem;
+    box-shadow:
+      0 20px 50px -12px rgba(15, 23, 42, 0.18),
+      0 4px 16px -4px rgba(15, 23, 42, 0.06);
+    overflow: visible;
+  }
+
+  .lv-nav-dropdown > .lv-dropdown-loans {
+    min-width: 24.5rem;
+  }
+
+  .lv-nav-dropdown > .lv-dropdown-insurance {
+    min-width: 20rem;
+  }
+
+  .lv-nav-dropdown > .lv-dropdown-resources {
+    min-width: 17.5rem;
+  }
+
+  .lv-nav-dropdown:hover > .lv-dropdown-panel,
+  .lv-nav-dropdown:focus-within > .lv-dropdown-panel {
+    display: block;
+  }
+
+  .lv-nav-dropdown > .lv-dropdown-panel::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 0.5rem;
+  }
+
+  .lv-header .lv-loans-grid,
+  .lv-header.is-wide .lv-loans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
 }
 
 /* Fallback for browsers lacking native :popover-open */
@@ -435,23 +531,35 @@ article[id] {
   }
 }
 
-/* Smooth entry/exit transitions for popovers */
+/* Smooth entry/exit transitions for mobile site menu popover only */
 @media (prefers-reduced-motion: no-preference) {
-  .lv-site-menu[popover],
-  .lv-header.is-wide .lv-dropdown[popover] {
+  .lv-site-menu[popover] {
     opacity: 0;
     translate: 0 -0.35rem;
     transition: opacity 0.16s ease, translate 0.16s cubic-bezier(0.16, 1, 0.3, 1), display 0.16s, overlay 0.16s;
     transition-behavior: allow-discrete;
   }
 
-  .lv-site-menu[popover]:is(:popover-open, .\:popover-open, .lv-popover-open),
-  .lv-header.is-wide .lv-dropdown[popover]:is(:popover-open, .\:popover-open, .lv-popover-open) {
+  .lv-site-menu[popover]:is(:popover-open, .\:popover-open, .lv-popover-open) {
     opacity: 1;
     translate: 0 0;
     @starting-style {
       opacity: 0;
       translate: 0 -0.35rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lv-nav-dropdown > .lv-dropdown-panel {
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition: opacity 0.14s ease, translate 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lv-nav-dropdown:hover > .lv-dropdown-panel,
+    .lv-nav-dropdown:focus-within > .lv-dropdown-panel {
+      opacity: 1;
+      translate: 0 0;
     }
   }
 }
