@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useLayoutEffect, useRef, useId, useCallback } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef, useId, useCallback, useSyncExternalStore } from "react";
 import {
   PhoneIcon,
   MailIcon,
@@ -106,12 +106,25 @@ const SCROLLSPY_SECTIONS = [
 
 const NAV_DESKTOP_MIN_PX = 1024;
 
+function subscribeNavLayout(onChange) {
+  if (typeof window === "undefined") return () => {};
+  const mq = window.matchMedia(`(min-width: ${NAV_DESKTOP_MIN_PX}px)`);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+function getNavLayoutSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(`(min-width: ${NAV_DESKTOP_MIN_PX}px)`).matches;
+}
+
+function getNavLayoutServerSnapshot() {
+  return false;
+}
+
 export default function Navbar({ onOpenApply, onOpenContact }) {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isWide, setIsWide] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia(`(min-width: ${NAV_DESKTOP_MIN_PX}px)`).matches;
-  });
+  const isWide = useSyncExternalStore(subscribeNavLayout, getNavLayoutSnapshot, getNavLayoutServerSnapshot);
   const [siteMenuOpen, setSiteMenuOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState(null);
 
@@ -140,6 +153,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
   const resourcesMenuRef = useRef(null);
 
   const isWideRef = useRef(isWide);
+  isWideRef.current = isWide;
   const supportsPopover = useCallback(() => {
     return typeof HTMLElement !== "undefined" && Object.hasOwn(HTMLElement.prototype, "popover");
   }, []);
@@ -206,25 +220,13 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Desktop vs mobile nav: viewport breakpoint (content-based fit was keeping menu mode on large screens)
   useLayoutEffect(() => {
-    const mq = window.matchMedia(`(min-width: ${NAV_DESKTOP_MIN_PX}px)`);
-    const syncLayout = () => {
-      const wide = mq.matches;
-      const wasWide = isWideRef.current;
-      isWideRef.current = wide;
-      setIsWide(wide);
-      if (wide && !wasWide) {
-        setSiteMenuOpen(false);
-        setOpenMobileGroup(null);
-        const siteMenu = siteMenuRef.current;
-        if (siteMenu) closePopover(siteMenu);
-      }
-    };
-    syncLayout();
-    mq.addEventListener("change", syncLayout);
-    return () => mq.removeEventListener("change", syncLayout);
-  }, [closePopover]);
+    if (!isWide) return;
+    setSiteMenuOpen(false);
+    setOpenMobileGroup(null);
+    const siteMenu = siteMenuRef.current;
+    if (siteMenu) closePopover(siteMenu);
+  }, [isWide, closePopover]);
 
   // Native toggle listeners for siteMenu & submenus
   useEffect(() => {
@@ -415,6 +417,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
       {/* Single-Row Sticky Navigation Header */}
       <header
         ref={headerRef}
+        suppressHydrationWarning
         className={`lv-header ${isWide ? "is-wide" : ""} sticky top-0 z-50 w-full transition-all duration-300 ${
           isScrolled
             ? "bg-white/90 backdrop-blur-xl shadow-[0_10px_30px_-12px_rgba(15,23,42,0.14)] border-b border-slate-200/85"

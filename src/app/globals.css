@@ -375,8 +375,10 @@ article[id] {
     border-radius: 0;
     background: transparent;
     box-shadow: none;
-    opacity: 1;
-    translate: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+    translate: none !important;
+    pointer-events: auto;
   }
 
   .lv-header .lv-site-menu::backdrop,
@@ -443,8 +445,10 @@ article[id] {
   overflow: visible;
 }
 
-.lv-header:not(.is-wide) .lv-wide-only {
-  display: none;
+@media (max-width: 1023.98px) {
+  .lv-header:not(.is-wide) .lv-wide-only {
+    display: none;
+  }
 }
 
 /* —— Mobile / collapsed: accordion submenus —— */
@@ -521,31 +525,35 @@ article[id] {
 
 }
 
-/* Fallback for browsers lacking native :popover-open */
+/* Fallback for browsers lacking native :popover-open (mobile sheet only) */
 @supports not selector(:popover-open) {
-  [popover]:not(.\:popover-open):not(.lv-popover-open) {
-    display: none;
-  }
-  [popover].lv-popover-open {
-    display: block;
+  @media (max-width: 1023.98px) {
+    .lv-site-menu[popover]:not(.\:popover-open):not(.lv-popover-open) {
+      display: none;
+    }
+    .lv-site-menu[popover].lv-popover-open {
+      display: block;
+    }
   }
 }
 
 /* Smooth entry/exit transitions for mobile site menu popover only */
 @media (prefers-reduced-motion: no-preference) {
-  .lv-site-menu[popover] {
-    opacity: 0;
-    translate: 0 -0.35rem;
-    transition: opacity 0.16s ease, translate 0.16s cubic-bezier(0.16, 1, 0.3, 1), display 0.16s, overlay 0.16s;
-    transition-behavior: allow-discrete;
-  }
-
-  .lv-site-menu[popover]:is(:popover-open, .\:popover-open, .lv-popover-open) {
-    opacity: 1;
-    translate: 0 0;
-    @starting-style {
+  @media (max-width: 1023.98px) {
+    .lv-site-menu[popover] {
       opacity: 0;
       translate: 0 -0.35rem;
+      transition: opacity 0.16s ease, translate 0.16s cubic-bezier(0.16, 1, 0.3, 1), display 0.16s, overlay 0.16s;
+      transition-behavior: allow-discrete;
+    }
+
+    .lv-site-menu[popover]:is(:popover-open, .\:popover-open, .lv-popover-open) {
+      opacity: 1;
+      translate: 0 0;
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.35rem;
+      }
     }
   }
 
