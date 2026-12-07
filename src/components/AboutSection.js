@@ -208,11 +208,11 @@ export default function AboutSection({ onOpenApply }) {
               </button>
 
               <a
-                href="tel:+919876543210"
+                href="tel:+919934150500"
                 className="ml-auto hidden sm:flex items-center gap-2 text-xs font-semibold text-sky-100 hover:text-white transition-colors"
               >
                 <PhoneIcon className="w-4 h-4 text-[#FFC000]" />
-                <span>+91 98765 43210</span>
+                <span>+91-99341-50500</span>
               </a>
             </div>
           </div>

@@ -132,6 +132,44 @@ function buildSupportEmail(body) {
   return { subject, text, html };
 }
 
+function getBackendBaseUrl() {
+  const raw =
+    process.env.BACKEND_API_BASE_URL ||
+    process.env.NEXT_PUBLIC_BACKEND_API_BASE_URL ||
+    (process.env.NODE_ENV !== "production"
+      ? "http://localhost:5000"
+      : "http://187.77.184.141:5050");
+  return raw.endsWith("/") ? raw.slice(0, -1) : raw;
+}
+
+const BACKEND_PATH_BY_TYPE = {
+  loan_application: "/api/loan-vidhi/loans",
+  insurance_quote: "/api/loan-vidhi/insurance",
+  support: "/api/loan-vidhi/support",
+  newsletter: "/api/loan-vidhi/newsletter",
+};
+
+async function persistQueryToBackend(type, body) {
+  const path = BACKEND_PATH_BY_TYPE[type];
+  if (!path) return { saved: false, error: "Unsupported query type" };
+
+  try {
+    const response = await fetch(`${getBackendBaseUrl()}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(5000),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      return { saved: false, error: data?.message || `Backend HTTP ${response.status}` };
+    }
+    return { saved: true, data };
+  } catch (err) {
+    return { saved: false, error: err.message || "Backend unreachable" };
+  }
+}
+
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -190,10 +228,29 @@ export async function POST(request) {
         return Response.json({ error: "Unknown type" }, { status: 400 });
     }
 
-    await sendQueryEmail(payload);
-    return Response.json({ ok: true });
+    const dbResult = await persistQueryToBackend(type, body);
+    if (!dbResult.saved) {
+      console.error("[api/notify] backend persistence failed:", dbResult.error);
+    }
+
+    let emailed = false;
+    try {
+      await sendQueryEmail(payload);
+      emailed = true;
+    } catch (mailError) {
+      console.warn("[api/notify] email notification failed:", mailError.message);
+      if (!dbResult.saved) {
+        throw mailError;
+      }
+    }
+
+    return Response.json({
+      ok: true,
+      saved: dbResult.saved,
+      emailed,
+    });
   } catch (error) {
     console.error("[api/notify]", error);
-    return Response.json({ error: "Failed to send notification email" }, { status: 500 });
+    return Response.json({ error: "Failed to process your request" }, { status: 500 });
   }
 }

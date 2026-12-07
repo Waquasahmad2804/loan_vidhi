@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { PhoneIcon, MailIcon, ClockIcon, MapPinIcon, ShieldCheckIcon, CheckCircleIcon, ArrowRightIcon } from "./Icons";
 
-const OFFICE_ADDRESS =
-  "147 Aam Bagan Road, Sakchi, Jamshedpur, East Singhbhum, Jharkhand, India 831001";
 const OFFICE_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "147 Aam Bagan Road, Sakchi, Jamshedpur, East Singhbhum, Jharkhand 831001"
+  "147 Aambagan Road, Sakchi, Jamshedpur - 831001, Jharkhand, India"
 )}`;
 import { notifyQuery } from "@/lib/notifyQuery";
 
@@ -39,16 +38,16 @@ export default function Footer({ onOpenApply, onOpenContact }) {
   };
 
   const quickLinks = [
-    { name: "Home", href: "#hero" },
-    { name: "About Us", href: "#about" },
-    { name: "Why Choose Us", href: "#why-us" },
-    { name: "Loan Services", href: "#services" },
-    { name: "Insurance", href: "#insurance" },
-    { name: "EMI Calculator", href: "#emi-calculator" },
-    { name: "How We Work", href: "#how-it-works" },
-    { name: "Customer Reviews", href: "#testimonials" },
-    { name: "FAQ", href: "#faq" },
-    { name: "Contact Us", href: "#contact", isContact: true },
+    { name: "Home", href: "/#hero" },
+    { name: "About Us", href: "/#about" },
+    { name: "Why Choose Us", href: "/#why-us" },
+    { name: "Loan Services", href: "/#services" },
+    { name: "Insurance", href: "/#insurance" },
+    { name: "EMI Calculator", href: "/#emi-calculator" },
+    { name: "How We Work", href: "/#how-it-works" },
+    { name: "Customer Reviews", href: "/#testimonials" },
+    { name: "FAQ", href: "/#faq" },
+    { name: "Contact Us", href: "/#contact", isContact: true },
   ];
 
   const loanServices = [
@@ -68,13 +67,13 @@ export default function Footer({ onOpenApply, onOpenContact }) {
 
           {/* Column 1: About Loan Vidhi (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <a href="#" className="inline-block group">
+            <Link href="/" className="inline-block group">
               <img
                 src="/logo_final.png"
                 alt="Loan Vidhi"
                 className="h-24 w-auto object-contain mix-blend-multiply group-hover:scale-105 transition-transform"
               />
-            </a>
+            </Link>
 
             <p className="text-xs leading-relaxed text-slate-600 pr-4 font-normal">
               Loan Vidhi is an authorized digital lending aggregator partnering with 50+ leading banks and NBFCs across India. We deliver transparent, fast, and lowest-interest financing to empower your personal and business aspirations.
@@ -83,23 +82,47 @@ export default function Footer({ onOpenApply, onOpenContact }) {
             <div className="pt-2 space-y-2 text-xs">
               <div className="flex items-start gap-2.5">
                 <PhoneIcon className="w-4 h-4 text-[#0068A8] shrink-0 mt-0.5" />
-                <span className="text-slate-800 font-semibold">+91 98765 43210 / +91 80000 12345</span>
+                <a
+                  href="tel:+919934150500"
+                  className="text-slate-800 font-semibold hover:text-[#0068A8] transition-colors"
+                >
+                  +91-99341-50500
+                </a>
               </div>
               <div className="flex items-start gap-2.5">
                 <MailIcon className="w-4 h-4 text-[#DE1E4F] shrink-0 mt-0.5" />
-                <span className="text-slate-700">contact@loanvidhi.com</span>
+                <a
+                  href="mailto:info@loanvidhi.com"
+                  className="text-slate-700 hover:text-[#DE1E4F] transition-colors"
+                >
+                  info@loanvidhi.com
+                </a>
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPinIcon className="w-4 h-4 text-[#F7B900] shrink-0 mt-0.5" />
-                <a
-                  href={OFFICE_MAP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-700 hover:text-[#0068A8] transition-colors leading-relaxed underline-offset-2 hover:underline"
-                  title="Open in Google Maps"
-                >
-                  {OFFICE_ADDRESS}
-                </a>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5">
+                    Registered Office
+                  </p>
+                  <a
+                    href={OFFICE_MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-slate-800 font-semibold hover:text-[#0068A8] transition-colors leading-relaxed underline-offset-2 hover:underline"
+                    title="Open in Google Maps"
+                  >
+                    147 Aambagan Road, Sakchi
+                    <br />
+                    Jamshedpur – 831001
+                    <br />
+                    Jharkhand, India
+                  </a>
+                  <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
+                    Vidi Meth Digital Services (OPC) Pvt. Ltd.
+                    <br />
+                    CIN: U52100JH2017OPC009718
+                  </p>
+                </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <ClockIcon className="w-4 h-4 text-[#009045] shrink-0 mt-0.5" />
@@ -213,13 +236,19 @@ export default function Footer({ onOpenApply, onOpenContact }) {
 
         {/* Bottom Copyright */}
         <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Loan Vidhi Financial Solutions. All rights reserved.</p>
+          <p>Copyright © 2026 Vidi Meth Digital Services (OPC) Private Limited. All rights reserved.</p>
           <div className="flex items-center gap-4 text-xs">
-            <a href="#" className="hover:text-slate-800 transition-colors">Privacy Policy</a>
+            <Link href="/privacy-policy" className="hover:text-slate-800 transition-colors">
+              Privacy Policy
+            </Link>
             <span>•</span>
-            <a href="#" className="hover:text-slate-800 transition-colors">Terms of Service</a>
+            <Link href="/terms-and-conditions" className="hover:text-slate-800 transition-colors">
+              Terms and Conditions
+            </Link>
             <span>•</span>
-            <a href="#" className="hover:text-slate-800 transition-colors">Grievance Redressal</a>
+            <Link href="/disclaimer" className="hover:text-slate-800 transition-colors">
+              Disclaimer
+            </Link>
           </div>
         </div>
       </div>

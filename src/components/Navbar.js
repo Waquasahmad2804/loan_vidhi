@@ -386,19 +386,19 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
             </div>
 
             <a
-              href="tel:+919876543210"
+              href="tel:+919934150500"
               className="inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0068A8] font-semibold transition-colors"
             >
               <PhoneIcon className="w-3.5 h-3.5 text-[#0068A8]" />
-              <span>+91 98765 43210</span>
+              <span>+91-99341-50500</span>
             </a>
 
             <a
-              href="mailto:contact@loanvidhi.com"
+              href="mailto:info@loanvidhi.com"
               className="hidden md:inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0068A8] font-medium transition-colors"
             >
               <MailIcon className="w-3.5 h-3.5 text-[#0068A8]" />
-              <span>contact@loanvidhi.com</span>
+              <span>info@loanvidhi.com</span>
             </a>
           </div>
 
@@ -430,7 +430,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
         >
           {/* Crisp Emblem + Wordmark Brand Lockup */}
           <a
-            href="#hero"
+            href="/#hero"
             onClick={closeAllMenus}
             className="inline-flex items-center gap-2.5 group shrink-0 rounded-xl py-1 pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0068A8]"
           >
@@ -489,7 +489,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
             >
               <ul ref={navListRef} className="lv-nav-list flex flex-col gap-0.5">
                 <li>
-                  <a href="#hero" onClick={closeAllMenus} className={topLinkClass}>
+                  <a href="/#hero" onClick={closeAllMenus} className={topLinkClass}>
                     Home
                   </a>
                 </li>
@@ -553,7 +553,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
 
                     <div className="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 px-1">
                       <a
-                        href="#comparison"
+                        href="/#comparison"
                         onClick={closeAllMenus}
                         className="inline-flex items-center gap-1 text-[12px] font-bold text-[#0068A8] hover:text-[#004E82] px-2 py-1 rounded-lg hover:bg-[#EBF5FB] transition-colors"
                       >
@@ -561,7 +561,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
                         <span>Compare rates</span>
                       </a>
                       <a
-                        href="#services"
+                        href="/#services"
                         onClick={closeAllMenus}
                         className="inline-flex items-center gap-1 text-[12px] font-bold text-slate-600 hover:text-slate-900 px-2 py-1 rounded-lg hover:bg-slate-100 transition-colors"
                       >
@@ -630,7 +630,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
 
                     <div className="mt-2 pt-2 border-t border-slate-100 px-1">
                       <a
-                        href="#insurance"
+                        href="/#insurance"
                         onClick={closeAllMenus}
                         className="flex items-center justify-between text-[12px] font-bold text-[#0068A8] hover:text-[#004E82] px-2 py-1.5 rounded-lg hover:bg-[#EBF5FB] transition-colors"
                       >
@@ -642,14 +642,14 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
                 </li>
 
                 <li>
-                  <a href="#emi-calculator" onClick={closeAllMenus} className={topLinkClass}>
+                  <a href="/#emi-calculator" onClick={closeAllMenus} className={topLinkClass}>
                     <CalculatorIcon className="w-3.5 h-3.5 mr-1.5 text-[#0068A8] shrink-0 hidden xl:inline-block" />
                     <span>EMI Calculator</span>
                   </a>
                 </li>
 
                 <li>
-                  <a href="#comparison" onClick={closeAllMenus} className={topLinkClass}>
+                  <a href="/#comparison" onClick={closeAllMenus} className={topLinkClass}>
                     Compare
                   </a>
                 </li>
@@ -720,18 +720,18 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
               <div className="lv-mobile-only mt-3 pt-3 border-t border-slate-100 space-y-2.5">
                 <div className="flex items-center justify-between text-[11px] px-1">
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+919934150500"
                     className="inline-flex items-center gap-1.5 font-semibold text-slate-700 hover:text-[#0068A8]"
                   >
                     <PhoneIcon className="w-3.5 h-3.5 text-[#0068A8]" />
-                    <span>+91 98765 43210</span>
+                    <span>+91-99341-50500</span>
                   </a>
                   <span className="text-[#DE1E4F] font-bold">0% Advance Fees</span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-2">
                   <a
-                    href="#eligibility"
+                    href="/#eligibility"
                     onClick={closeAllMenus}
                     className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-[#0068A8] bg-[#EBF5FB] hover:bg-[#DCEEFB] border border-[#0068A8]/20 flex items-center justify-center gap-1.5 transition-colors"
                   >
@@ -757,7 +757,7 @@ export default function Navbar({ onOpenApply, onOpenContact }) {
           {/* Desktop Action CTAs */}
           <div className="lv-header-actions shrink-0">
             <a
-              href="#eligibility"
+              href="/#eligibility"
               className="px-3.5 py-2 text-xs font-bold whitespace-nowrap text-[#0068A8] bg-[#EBF5FB] hover:bg-[#DCEEFB] rounded-xl border border-[#0068A8]/20 transition-all hover:-translate-y-0.5 flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0068A8]"
             >
               <SparklesIcon className="w-3.5 h-3.5 text-[#DE1E4F] shrink-0" />

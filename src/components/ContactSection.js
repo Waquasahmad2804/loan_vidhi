@@ -3,10 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PhoneIcon, MailIcon, MapPinIcon, ClockIcon, ArrowRightIcon } from "./Icons";
 
-const OFFICE_ADDRESS =
-  "147 Aam Bagan Road, Sakchi, Jamshedpur, East Singhbhum, Jharkhand, India 831001";
 const OFFICE_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "147 Aam Bagan Road, Sakchi, Jamshedpur, East Singhbhum, Jharkhand 831001"
+  "147 Aambagan Road, Sakchi, Jamshedpur - 831001, Jharkhand, India"
 )}`;
 
 export default function ContactSection({ onOpenContact }) {
@@ -66,12 +64,8 @@ export default function ContactSection({ onOpenContact }) {
               </span>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Phone</p>
-                <a href="tel:+919876543210" className="text-sm font-bold text-slate-800 hover:text-[#0068A8] transition-colors">
-                  +91 98765 43210
-                </a>
-                <span className="text-slate-400 mx-1">·</span>
-                <a href="tel:+918000012345" className="text-sm font-semibold text-slate-700 hover:text-[#0068A8] transition-colors">
-                  +91 80000 12345
+                <a href="tel:+919934150500" className="text-sm font-bold text-slate-800 hover:text-[#0068A8] transition-colors">
+                  +91-99341-50500
                 </a>
               </div>
             </div>
@@ -83,10 +77,10 @@ export default function ContactSection({ onOpenContact }) {
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Email</p>
                 <a
-                  href="mailto:contact@loanvidhi.com"
+                  href="mailto:info@loanvidhi.com"
                   className="text-sm font-bold text-slate-800 hover:text-[#DE1E4F] transition-colors"
                 >
-                  contact@loanvidhi.com
+                  info@loanvidhi.com
                 </a>
               </div>
             </div>
@@ -96,15 +90,24 @@ export default function ContactSection({ onOpenContact }) {
                 <MapPinIcon className="w-5 h-5 text-[#B37D00]" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Office</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Registered Office</p>
                 <a
                   href={OFFICE_MAP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-slate-700 hover:text-[#0068A8] leading-relaxed underline-offset-2 hover:underline"
+                  className="mt-0.5 block text-sm font-semibold text-slate-800 hover:text-[#0068A8] leading-snug underline-offset-2 hover:underline"
                 >
-                  {OFFICE_ADDRESS}
+                  147 Aambagan Road, Sakchi
+                  <br />
+                  Jamshedpur – 831001
+                  <br />
+                  Jharkhand, India
                 </a>
+                <p className="mt-1.5 text-xs text-slate-500 leading-snug">
+                  Vidi Meth Digital Services (OPC) Pvt. Ltd.
+                  <br />
+                  CIN: U52100JH2017OPC009718
+                </p>
               </div>
             </div>
 

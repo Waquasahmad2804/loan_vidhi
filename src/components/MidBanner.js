@@ -37,7 +37,7 @@ export default function MidBanner({ onOpenApply }) {
           </button>
 
           <a
-            href="tel:+919876543210"
+            href="tel:+919934150500"
             className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-xs uppercase tracking-wider text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-300/80 shadow-xs transition-all flex items-center justify-center gap-2"
           >
             <PhoneIcon className="w-4 h-4 text-[#DE1E4F]" />
